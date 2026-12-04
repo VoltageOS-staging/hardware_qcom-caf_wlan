@@ -74,6 +74,15 @@
 #include "driver_cmd_nl80211_mlo.h"
 #include <inttypes.h>
 
+/*
+ * Globals shared by all driver_cmd_nl80211_*.c translation units. They are
+ * defined here only; driver_cmd_nl80211_common.h just declares them. Defining
+ * them in the header made every TU emit its own copy, which breaks the hostapd
+ * link with duplicate symbols now that clang defaults to -fno-common.
+ */
+struct wpa_driver_nl80211_data *drv;
+struct i802_bss *bss;
+
 #define WPA_PS_ENABLED		0
 #define WPA_PS_DISABLED		1
 #define UNUSED(x)	(void)(x)
